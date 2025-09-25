@@ -195,6 +195,9 @@ module aca 'aca.bicep' = if (!useWebApps) {
     containerRegistry: acr.outputs.containerRegistryName
     applicationInsightsInstrumentationKey: appInsights.properties.InstrumentationKey
   }
+  dependsOn: skipImageBuild ? [] : [
+    buildImages
+  ]
 }
 
 module webapps 'webapp.bicep' = if (useWebApps) {
@@ -225,6 +228,9 @@ module webapps 'webapp.bicep' = if (useWebApps) {
     containerRegistryPassword: acr.outputs.containerRegistryPassword
     applicationInsightsInstrumentationKey: appInsights.properties.InstrumentationKey
   }
+  dependsOn: skipImageBuild ? [] : [
+    buildImages
+  ]
 }
 
 output chatUrl string = !useWebApps ? aca.outputs.chatContainerAppUrl : webapps.outputs.chatUrl
